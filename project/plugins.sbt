@@ -4,7 +4,7 @@ addSbtPlugin("org.portable-scala" % "sbt-scalajs-crossproject" % "1.4.0")
 addSbtPlugin("org.scala-js" % "sbt-scalajs" % scalaJSVersion)
 addSbtPlugin("org.scalameta" % "sbt-scalafmt" % "2.6.2")
 addSbtPlugin("com.eed3si9n" % "sbt-buildinfo" % "0.13.1")
-addSbtPlugin("com.eed3si9n" % "sbt-assembly" % "2.4.2")
+addSbtPlugin("com.eed3si9n" % "sbt-assembly" % "2.5.0")
 
 // scalablytyped - https://scalablytyped.org/docs/plugin - https://github.com/ScalablyTyped/Converter/tags
 // resolvers += Resolver.bintrayRepo("oyvindberg", "converter") //TODO REMOVE  Bintray was shut down
