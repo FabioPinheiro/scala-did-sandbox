@@ -2,7 +2,7 @@ import org.scalajs.linker.interface.{ModuleInitializer, ModuleSplitStyle}
 
 inThisBuild(
   Seq(
-    scalaVersion := "3.3.8", // Also update docs/publishWebsite.sh and any ref to scala-3.3.8
+    scalaVersion := "3.8.4", // Also update docs/publishWebsite.sh and any ref to scala-3.3.8
     organization := "app.fmgp.sandbox",
     version := "1.0-SNAPSHOT",
     licenses := Seq("Apache-2.0" -> url("http://www.apache.org/licenses/LICENSE-2.0")),
