@@ -31,7 +31,7 @@ lazy val V = new {
   // https://mvnrepository.com/artifact/org.scala-js/scalajs-dom
   val scalajsDom = "2.8.1"
   val zio = "2.1.26"
-  val zioJson = "0.10.0"
+  val zioJson = "1.0.0"
   val zioHttp = "3.11.4" // With fix CORS https://github.com/zio/zio-http/pull/2490
   val zioStreams = "2.1.26"
   val zioMunitTest = "0.4.0"
