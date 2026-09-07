@@ -79,6 +79,7 @@ lazy val scalaDidModules = Seq(
   "did-uniresolver",
 )
 
+/*
 import scala.sys.process.Process
 lazy val installFrontend = taskKey[Unit]("Install all NPM package")
 Global / installFrontend := {
@@ -96,6 +97,13 @@ buildFrontend := {
   else { throw new IllegalStateException("frontend build failed!") }
 }
 
+#in scalaJSViteConfigure ...
+      externalNpm := { // Install dependencies before ScalablyTyped imports them, including in Scala Steward workspaces.
+        (Global / installFrontend).value
+        rootPaths.value.apply("BASE").toFile()
+      },
+ */
+
 lazy val jsHeader =
   """/* FMGP Scala-DID Sandbox
     | * https://github.com/FabioPinheiro/scala-did-sandbox
@@ -106,12 +114,10 @@ lazy val scalaJSViteConfigure: Project => Project =
     .enablePlugins(ScalablyTypedConverterExternalNpmPlugin)
     .settings(
       scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.ESModule).withJSHeader(jsHeader) },
-      // externalNpm := rootPaths.value.apply("BASE").toFile(), // Tell ScalablyTyped that we manage `npm install` ourselves
-      externalNpm := { // Install dependencies before ScalablyTyped imports them, including in Scala Steward workspaces.
-        (Global / installFrontend).value
-        rootPaths.value.apply("BASE").toFile()
-      },
-
+      // The workflow or developer installs dependencies before invoking sbt.
+      externalNpm := rootPaths.value
+        .apply("BASE")
+        .toFile(), // Tell ScalablyTyped that we manage `npm install` ourselves
       stShortModuleNames := true,
     )
 
